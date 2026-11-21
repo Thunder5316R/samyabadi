@@ -1,6 +1,6 @@
 # সাম্যবাদী (Samyabadi) — Phase 1
 
-Laravel 13 · PHP 8.3 · MySQL (SQLite for tests) · Blade + Tailwind (no build step needed: CSS is prebuilt in `public/assets/app.css`).
+Laravel 12 · PHP 8.2+ (works with XAMPP 8.2.12) · MySQL (SQLite for tests) · Blade + Tailwind (no build step needed: CSS is prebuilt in `public/assets/app.css`).
 
 ## Run locally
 ```bash
