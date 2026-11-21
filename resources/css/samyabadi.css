@@ -1,0 +1,70 @@
+/* Self-hosted fonts (no third-party requests: privacy + CSP friendly) */
+@font-face{font-family:'Anek Bangla';font-weight:400;font-display:swap;src:url(fonts/anek-bangla-bengali-400-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Anek Bangla';font-weight:500;font-display:swap;src:url(fonts/anek-bangla-bengali-500-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:'Anek Bangla';font-weight:600;font-display:swap;src:url(fonts/anek-bangla-bengali-600-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:'Anek Bangla';font-weight:700;font-display:swap;src:url(fonts/anek-bangla-bengali-700-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:'Anek Bangla';font-weight:800;font-display:swap;src:url(fonts/anek-bangla-bengali-800-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:'Anek Bangla';font-weight:400;font-display:swap;src:url(fonts/anek-bangla-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:'Anek Bangla';font-weight:500;font-display:swap;src:url(fonts/anek-bangla-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:'Anek Bangla';font-weight:600;font-display:swap;src:url(fonts/anek-bangla-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:'Anek Bangla';font-weight:700;font-display:swap;src:url(fonts/anek-bangla-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:'Anek Bangla';font-weight:800;font-display:swap;src:url(fonts/anek-bangla-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:'Noto Serif Bengali';font-weight:400;font-display:swap;src:url(fonts/noto-serif-bengali-bengali-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Bengali';font-weight:600;font-display:swap;src:url(fonts/noto-serif-bengali-bengali-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Bengali';font-weight:700;font-display:swap;src:url(fonts/noto-serif-bengali-bengali-700-normal.woff2) format('woff2')}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base{
+  *{min-width:0}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:120px}
+  html.is-locked{overflow:hidden}
+  body{@apply bg-white text-ink font-sans antialiased;font-size:17px;line-height:1.6;overflow-x:clip}
+  :focus-visible{outline:2px solid #cf030b;outline-offset:2px}
+  dialog{padding:0;border:0;max-width:none;max-height:none;color:inherit}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  button{cursor:pointer}
+}
+@layer components{
+  .wrap{@apply max-w-site mx-auto px-4 sm:px-6 lg:px-8}
+  .kick{@apply text-[13.5px] font-semibold text-brand leading-tight}
+  .meta{@apply text-[13.5px] text-muted leading-tight}
+  .hl{@apply font-display font-bold leading-[1.25] tracking-normal;text-wrap:balance}
+  .story:hover .hl{@apply text-brand}
+  .sec-h{@apply flex items-center justify-between gap-3 border-b-2 border-ink pb-2 mb-4}
+  .sec-h h2{@apply font-display font-bold text-[22px] leading-none}
+  .sec-h a{@apply text-[14px] font-semibold text-brand}
+  .btn{@apply inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-md font-semibold text-[15px] transition-colors}
+  .btn-dark{@apply btn bg-ink text-white hover:bg-ink2}
+  .btn-red{@apply btn bg-brand text-white hover:bg-brand-dark}
+  .btn-line{@apply btn border border-line bg-white hover:border-ink}
+  .ad{@apply flex items-center justify-center bg-soft border border-dashed border-[#cfcfcf] text-muted text-[13px] text-center}
+  /* Photo slots: illustrated placeholders that keep the real aspect ratio */
+  .ph{@apply relative overflow-hidden rounded-md bg-[#e9e9e7];--p1:#e9e9e7;--p2:#c9c9c4;--p3:#2b2b2b;--p4:#cf030b}
+  .ph[data-tone="1"]{--p1:#e4e2de;--p2:#bdb8af;--p3:#3d3a35;--p4:#8f877a}
+  .ph[data-tone="2"]{--p1:#ecebe8;--p2:#cfcbc4;--p3:#161616;--p4:#cf030b}
+  .ph>svg,.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph .f1{fill:var(--p1)}.ph .f2{fill:var(--p2)}.ph .f3{fill:var(--p3)}.ph .f4{fill:var(--p4)}
+  .ph .s2{stroke:var(--p2);stroke-width:2;fill:none}.ph .s3{stroke:var(--p3);stroke-width:3;fill:none;stroke-linecap:round}
+  .ph-cap{@apply absolute left-0 bottom-0 max-w-full px-2.5 py-1 text-[12px] bg-black/60 text-white}
+  .play::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(0,0,0,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/26px no-repeat}
+  /* Ticker */
+  .tick-r{display:flex;width:max-content;animation:tk 60s linear infinite}
+  [data-ticker].is-paused .tick-r,.tick-v:hover .tick-r{animation-play-state:paused}
+  @keyframes tk{to{transform:translateX(-50%)}}
+  .noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+  .prose-bn p{@apply mb-5}
+  .prose-bn h2{@apply font-display font-bold text-[24px] mt-8 mb-3}
+  .prose-bn blockquote{@apply border-l-4 border-brand pl-4 my-6 font-display text-[22px] leading-snug text-ink}
+  /* Admin form controls */
+  .field{@apply block w-full min-h-[44px] rounded-md border border-[#d4d4d4] bg-white px-3 text-[16px] focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10}
+  .lbl{@apply block text-[14px] font-semibold mb-1.5}
+  .pill{@apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-[12.5px] font-semibold whitespace-nowrap}
+  .card{@apply bg-white border border-line rounded-lg}
+  .tbl th{@apply text-left text-[13px] font-semibold text-muted px-4 py-3 border-b border-line whitespace-nowrap}
+  .tbl td{@apply px-4 py-3 border-b border-line align-top text-[15px]}
+  .toast{@apply fixed left-1/2 bottom-24 -translate-x-1/2 z-[90] max-w-[calc(100%-32px)] px-4 py-3 rounded-md bg-ink text-white text-[15px]}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
