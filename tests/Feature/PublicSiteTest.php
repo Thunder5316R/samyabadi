@@ -66,8 +66,8 @@ class PublicSiteTest extends TestCase
 
         $this->get('/national')->assertOk()->assertSee('বেড়িবাঁধের কাজ শুরু');
         $this->get('/latest')->assertOk()->assertSee('বেড়িবাঁধের কাজ শুরু');
-        $this->get('/search?q=বেড়িবাঁধ')->assertOk()->assertSee('বেড়িবাঁধের কাজ শুরু');
-        $this->get('/search?q=%25')->assertOk()->assertDontSee('বেড়িবাঁধের কাজ শুরু'); // wildcard is literal
+        $this->get(route('search', ['q' => 'বেড়িবাঁধ']))->assertOk()->assertSee('বেড়িবাঁধের কাজ শুরু');
+        $this->get(route('search', ['q' => '%']))->assertOk()->assertDontSee('বেড়িবাঁধের কাজ শুরু'); // wildcard is literal
         $this->get('/area?place='.$div->id)->assertOk()->assertSee('বেড়িবাঁধের কাজ শুরু'); // district story shows under its division
         $this->get('/no-such-section')->assertNotFound();
     }

@@ -79,8 +79,13 @@ class SiteController extends Controller
     {
         $q = trim((string) $request->query('q', ''));
         $q = mb_substr($q, 0, 80);
+        if (class_exists(\Normalizer::class)) {
+            $q = \Normalizer::normalize($q, \Normalizer::FORM_C) ?: $q; // same Bangla bytes however the keyboard composed them
+        }
+        // INSTR is plain substring matching in both MySQL and SQLite: no LIKE wildcards to escape,
+        // and no dependence on how a SQLite build handles non-ASCII LIKE.
         $posts = $q === '' ? collect() : $this->base()
-            ->where(fn ($w) => $w->where('title', 'like', '%'.addcslashes($q, '%_\\').'%')->orWhere('summary', 'like', '%'.addcslashes($q, '%_\\').'%'))
+            ->where(fn ($w) => $w->whereRaw('INSTR(title, ?) > 0', [$q])->orWhereRaw('INSTR(summary, ?) > 0', [$q]))
             ->latest('published_at')->limit(50)->get();
 
         return view('site.search', ['q' => $q, 'posts' => $posts]);
