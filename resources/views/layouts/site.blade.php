@@ -19,7 +19,7 @@
   <div class="bg-[#161616] text-[#b9b9b9] text-[13px] hidden md:block">
     <div class="wrap flex items-center justify-between gap-4 h-9">
       <p data-dateline>{{ \App\Support\Bn::dateLine(now()) }}</p>
-      <div class="flex items-center gap-5"><a class="hover:text-white" href="{{ route('location') }}">আমার এলাকা</a></div>
+      <div class="flex items-center gap-5"><a class="hover:text-white" href="{{ route('epaper') }}">ই-পেপার</a><a class="hover:text-white" href="{{ route('location') }}">আমার এলাকা</a></div>
     </div>
   </div>
   <div class="bg-bar text-white">
@@ -54,8 +54,14 @@
       <div><img src="{{ asset('assets/img/logo.png') }}" alt="সাম্যবাদী" class="h-16 w-auto"><p class="font-display font-bold text-white text-[20px] mt-3">গাহি <span class="text-brand">সাম্যের</span> গান</p><p class="text-[15px] mt-3 leading-relaxed">দেশ ও বিশ্বের খবর, নিরপেক্ষ ও দায়িত্বশীলভাবে।</p></div>
       <div><h3 class="font-display font-bold text-white text-[17px] mb-3">বিভাগ</h3><ul class="grid grid-cols-2 gap-x-4 text-[15px]">@foreach ($nav as $c)<li><a class="inline-block py-1.5 hover:text-white" href="{{ route('section', $c) }}">{{ $c->name }}</a></li>@endforeach</ul></div>
       <div class="text-[15px] leading-relaxed"><h3 class="font-display font-bold text-white text-[17px] mb-3">সম্পাদকীয় তথ্য</h3>
-        <p>সম্পাদক ও প্রকাশক: <span class="text-white">{{ config('samyabadi.editor', 'নাম যোগ করুন') }}</span></p>
-        <p class="mt-1">কার্যালয়: <span class="text-white">{{ config('samyabadi.address', 'ঠিকানা যোগ করুন') }}</span></p></div>
+        @php($S = fn ($k) => \App\Models\Setting::get($k))
+        @if ($S('editor'))<p>সম্পাদক: <span class="text-white">{{ $S('editor') }}</span></p>@endif
+        @if ($S('publisher'))<p class="mt-1">প্রকাশক: <span class="text-white">{{ $S('publisher') }}</span></p>@endif
+        @if ($S('address'))<p class="mt-1">কার্যালয়: <span class="text-white">{{ $S('address') }}</span></p>@endif
+        @if ($S('phone'))<p class="mt-1">ফোন: <span class="text-white">{{ $S('phone') }}</span></p>@endif
+        @if ($S('email'))<p class="mt-1">ই-মেইল: <a class="text-white" href="mailto:{{ $S('email') }}">{{ $S('email') }}</a></p>@endif
+        @if ($S('facebook_url'))<a href="{{ $S('facebook_url') }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-4 h-11 px-4 rounded-md bg-[#1f1f1f] text-white"><x-icon name="fb" /> ফেসবুকে সাম্যবাদী</a>@endif
+      </div>
     </div>
     <div class="border-t border-[#2a2a2a] mt-8 pt-5 flex flex-wrap justify-between gap-3 text-[13.5px] text-[#8f8f8f]"><p>© {{ bn(now()->year) }} সাম্যবাদী। সর্বস্বত্ব সংরক্ষিত।</p></div>
   </div>
@@ -71,6 +77,7 @@
     <div class="flex items-center justify-between mb-3"><h2 class="font-display font-bold text-[22px]">সব বিভাগ</h2><button type="button" data-drawer-close class="w-11 h-11 inline-flex items-center justify-center" aria-label="বন্ধ করুন"><x-icon name="close" class="w-6 h-6" /></button></div>
     <ul class="grid grid-cols-2 gap-2"><li><a href="{{ route('latest') }}" class="block p-3.5 rounded-md border border-line font-semibold">সর্বশেষ</a></li>@foreach ($nav as $c)<li><a href="{{ route('section', $c) }}" class="block p-3.5 rounded-md border border-line font-semibold">{{ $c->name }}</a></li>@endforeach</ul>
     <a href="{{ route('location') }}" class="mt-3 flex items-center gap-2 p-3.5 rounded-md bg-soft font-semibold"><x-icon name="pin" /> আমার এলাকার খবর</a>
+    <a href="{{ route('epaper') }}" class="mt-2 flex items-center gap-2 p-3.5 rounded-md bg-soft font-semibold"><x-icon name="paper" /> ই-পেপার</a>
   </div>
 </div>
 <dialog id="search" class="w-full max-w-[680px] mt-0 sm:mt-[72px] mx-auto bg-white sm:rounded-xl h-full sm:h-auto overflow-auto p-4 sm:p-6" aria-label="খবর খুঁজুন">

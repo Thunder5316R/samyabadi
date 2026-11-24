@@ -25,6 +25,24 @@ class PostWorkflow
             $post->editor_id = $by->id;
         });
         SecurityLog::record('post.published', $by, ['post_id' => $post->id]);
+        $this->afterPublish($post);
+    }
+
+    /** Side effects of going live run after the response is sent, so a slow Facebook never delays the editor. */
+    public function afterPublish(Post $post): void
+    {
+        $id = $post->id;
+        \Illuminate\Support\defer(function () use ($id) {
+            $p = Post::find($id);
+            if (! $p || ! $p->isLive()) {
+                return;
+            }
+            app(Webhooks::class)->dispatch('post.published', ['id' => $p->id, 'title' => $p->title, 'url' => $p->url(), 'category' => $p->category->slug, 'published_at' => $p->published_at->toIso8601String()]);
+            if ($p->is_breaking) {
+                app(Webhooks::class)->dispatch('breaking.created', ['id' => $p->id, 'title' => $p->title, 'url' => $p->url()]);
+            }
+            app(FacebookPublisher::class)->publish($p);
+        });
     }
 
     public function schedule(Post $post, User $by, CarbonInterface $at): void
@@ -50,6 +68,7 @@ class PostWorkflow
             $p->scheduled_at = null;
             $p->save();
             $p->snapshot(null, 'নির্ধারিত সময়ে প্রকাশ');
+            $this->afterPublish($p);
             $count++;
         });
 

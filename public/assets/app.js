@@ -281,6 +281,64 @@
     });
   }
 
+
+  /* ---------- Photocard: drawn by the browser (correct Bangla shaping), uploaded as PNG ---------- */
+  function loadImg(src) {
+    return new Promise(function (res) {
+      if (!src) return res(null);
+      var i = new Image();
+      if (new URL(src, location.href).origin !== location.origin) i.crossOrigin = 'anonymous';
+      i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src;
+    });
+  }
+  function wrap(ctx, text, maxW) {
+    var words = text.split(/\s+/), lines = [], line = '';
+    words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+    if (line) lines.push(line);
+    return lines;
+  }
+  async function drawCard(cfg) {
+    var W = 1080, H = 1350, PH = 730, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    try { await document.fonts.load('800 60px "Anek Bangla"'); await document.fonts.load('600 30px "Anek Bangla"'); } catch (e) {}
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    var img = await loadImg(cfg.image);
+    x.fillStyle = '#2b2b2b'; x.fillRect(0, 0, W, PH);
+    if (img) { var s = Math.max(W / img.width, PH / img.height), w = img.width * s, h = img.height * s; x.drawImage(img, (W - w) / 2, (PH - h) / 2, w, h); }
+    x.font = '700 34px "Anek Bangla"'; var kw = x.measureText(cfg.kicker).width;
+    x.fillStyle = '#cf030b'; x.fillRect(40, 40, kw + 36, 58); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(cfg.kicker, 58, 71);
+    x.save(); x.translate(110, PH); x.transform(1, 0, -0.45, 1, 0, 0); x.fillStyle = '#cf030b'; x.fillRect(-18, -60, 36, 150); x.restore();
+    var size = 76, lines;
+    do { x.font = '800 ' + size + 'px "Anek Bangla"'; lines = wrap(x, cfg.title, W - 120); size -= 4; } while (lines.length > 4 && size > 40);
+    x.fillStyle = '#fff'; x.textBaseline = 'top';
+    var lh = (size + 4) * 1.32, y = PH + 70 + Math.max(0, (4 - lines.length)) * lh * 0.25;
+    lines.slice(0, 4).forEach(function (l, i) { x.fillText(l, 60, y + i * lh); });
+    x.fillStyle = '#333'; x.fillRect(60, H - 130, W - 120, 2);
+    var logo = await loadImg(cfg.logo);
+    if (logo) { var lh2 = 78, lw = logo.width * lh2 / logo.height; x.drawImage(logo, 60, H - 108, lw, lh2); }
+    x.font = '500 32px "Anek Bangla"'; x.fillStyle = '#bdbdbd'; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText(cfg.date, W - 60, H - 69);
+    return new Promise(function (res) { c.toBlob(res, 'image/png'); });
+  }
+  function photocards() {
+    var src = $('#card-src'); if (!src) return;
+    $$('form[data-card-form]').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        if (f.dataset.ready) return;
+        e.preventDefault();
+        var btn = $('button', f); if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = '…'; }
+        var titleInput = $('#ed-title');
+        drawCard({ title: (titleInput && titleInput.value) || src.dataset.title, kicker: src.dataset.kicker, image: src.dataset.image, logo: src.dataset.logo, date: src.dataset.date }).then(function (blob) {
+          try { var dt = new DataTransfer(); dt.items.add(new File([blob], 'card.png', { type: 'image/png' })); $('input[name=card]', f).files = dt.files; } catch (err) {}
+          f.dataset.ready = '1'; f.submit();
+        }, function () { f.dataset.ready = '1'; f.submit(); });
+      });
+    });
+  }
+  function adsense() {
+    $$('ins.adsbygoogle').forEach(function () { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} });
+    var ep = $('[data-epaper-date] select'); if (ep) ep.addEventListener('change', function () { location.href = '/epaper/' + ep.value; });
+  }
+
   /* ================= Admin ================= */
   function i18n() {
     var btns = $$('[data-lang]'); if (!btns.length && !$('[data-en]')) return;
@@ -394,6 +452,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    paintPhotos(document); dateLine(); drawer(); search(); tabs(); carousels(); small(); demos(); article(); location_(); epaper(); activeNav(); subfilter(); i18n(); adminUi();
+    paintPhotos(document); dateLine(); drawer(); search(); tabs(); carousels(); small(); demos(); article(); location_(); epaper(); activeNav(); subfilter(); i18n(); adminUi(); photocards(); adsense();
   });
 })();

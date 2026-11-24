@@ -91,6 +91,9 @@ class PostController extends Controller
     public function publish(Request $request, Post $post)
     {
         $this->authorize('publish', $post);
+        if ($request->hasFile('card')) { // the editor's browser draws the card just before publishing
+            $this->storeCard($request, $post);
+        }
         $this->flow->publish($post, $request->user());
 
         return back()->with('ok', 'প্রকাশিত হয়েছে।');
@@ -137,6 +140,29 @@ class PostController extends Controller
         SecurityLog::record('post.deleted', $request->user(), ['post_id' => $post->id, 'title' => $post->title]);
 
         return redirect()->route('admin.posts.index')->with('ok', 'খবরটি ট্র্যাশে সরানো হয়েছে।');
+    }
+
+    /** Saves a 1080×1350 photocard drawn by the editor's browser (browsers shape Bangla correctly; PHP GD does not). */
+    public function photocard(Request $request, Post $post)
+    {
+        $this->authorize('update', $post);
+        $this->storeCard($request, $post);
+
+        return back()->with('ok', 'ফটোকার্ড তৈরি হয়েছে।');
+    }
+
+    private function storeCard(Request $request, Post $post): void
+    {
+        $request->validate(['card' => 'required|file|mimes:png|max:6144|dimensions:width=1080,height=1350']);
+        $src = @imagecreatefrompng($request->file('card')->getRealPath());
+        abort_unless($src, 422);
+        ob_start();
+        imagejpeg($src, null, 90); // re-encode: strips anything that is not pixels
+        $bytes = ob_get_clean();
+        imagedestroy($src);
+        $path = 'cards/'.now()->format('Y/m').'/'.$post->id.'-'.\Illuminate\Support\Str::random(12).'.jpg';
+        \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk', 'public'))->put($path, $bytes, 'public');
+        $post->forceFill(['photocard_path' => $path])->save();
     }
 
     private function fill(Post $post, Request $request): void

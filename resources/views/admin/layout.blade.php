@@ -2,8 +2,8 @@
 @php($reviewCount = $u->canEdit() ? \App\Models\Post::where('status', 'review')->count() : 0)
 @php($nav = [
   [t('মূল','Main'), [['admin.dashboard', t('ড্যাশবোর্ড','Dashboard'), 0]]],
-  [t('কনটেন্ট','Content'), array_values(array_filter([['admin.posts.index', t('সব খবর','All posts'), 0], ['admin.posts.create', t('নতুন খবর','New post'), 0], $u->canEdit() ? ['admin.review', t('পর্যালোচনা','Review'), $reviewCount] : null]))],
-  $u->isAdmin() ? [t('পরিচালনা','Manage'), [['admin.categories', t('বিভাগ ও উপবিভাগ','Sections'), 0], ['admin.users', t('প্রতিবেদক ও ব্যবহারকারী','Reporters & users'), 0], ['admin.log', t('নিরাপত্তা লগ','Security log'), 0]]] : null,
+  [t('কনটেন্ট','Content'), array_values(array_filter([['admin.posts.index', t('সব খবর','All posts'), 0], ['admin.posts.create', t('নতুন খবর','New post'), 0], $u->canEdit() ? ['admin.review', t('পর্যালোচনা','Review'), $reviewCount] : null, $u->canEdit() ? ['admin.epaper', t('ই-পেপার','E-paper'), 0] : null]))],
+  $u->isAdmin() ? [t('পরিচালনা','Manage'), [['admin.categories', t('বিভাগ ও উপবিভাগ','Sections'), 0], ['admin.users', t('প্রতিবেদক ও ব্যবহারকারী','Reporters & users'), 0], ['admin.ads', t('বিজ্ঞাপন','Ads'), 0], ['admin.settings', t('সেটিংস','Settings'), 0], ['admin.api', t('API ও ওয়েবহুক','API & webhooks'), 0], ['admin.log', t('নিরাপত্তা লগ','Security log'), 0]]] : null,
   [t('অ্যাকাউন্ট','Account'), [['admin.security', t('আমার নিরাপত্তা','My security'), 0]]],
 ])
 <!DOCTYPE html>

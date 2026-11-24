@@ -32,6 +32,7 @@
       @if (count($chain))<p class="font-semibold">{{ collect($chain)->pluck('name')->reverse()->implode(', ') }}</p>@endif
       {!! $post->body !!}{{-- cleaned by HTML Purifier on save --}}
     </div>
+    <x-ad-slot key="in_article" class="my-6" />
     @if ($related->isNotEmpty())
     <section class="mt-10"><div class="sec-h"><h2>আরও পড়ুন</h2><a href="{{ route('section', $post->category) }}">{{ $post->category->name }} ›</a></div>
       <div class="grid sm:grid-cols-3 gap-5">@foreach ($related as $r)<div class="border-b border-line sm:border-0"><div class="sm:hidden"><x-row :post="$r" /></div><div class="hidden sm:block"><x-card :post="$r" size="text-[17px]" /></div></div>@endforeach</div>
@@ -41,7 +42,7 @@
   <aside class="space-y-8">
     <section class="border border-line rounded-lg"><h2 class="font-display font-bold text-[19px] px-5 pt-4 pb-2 border-b border-line">সর্বশেষ</h2>
       <ol class="px-5">@foreach ($latest as $x)<li class="border-b border-line last:border-0"><a class="story block py-3" href="{{ $x->url() }}"><span class="text-[13px] font-bold text-muted">{{ \App\Support\Bn::clock($x->published_at) }}</span><span class="hl block text-[15.5px] font-semibold mt-0.5">{{ $x->title }}</span></a></li>@endforeach</ol></section>
-    <x-ad label="সাইডবার" size="৩০০×২৫০" class="aspect-[6/5] rounded-md" />
+    <x-ad-slot key="sidebar" />
   </aside>
 </div>
 @endsection

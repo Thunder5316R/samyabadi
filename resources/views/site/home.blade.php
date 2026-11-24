@@ -46,7 +46,7 @@
     <div class="border-t border-line px-5 py-2"><a href="{{ route('latest') }}" class="inline-flex items-center min-h-[44px] font-semibold text-brand">সব খবর দেখুন ›</a></div>
   </aside>
 </section>
-<div class="wrap"><x-ad label="হেডার লিডারবোর্ড" size="৯৭০×৯০" class="h-[100px] md:h-[110px] rounded-md" /></div>
+<x-ad-slot key="header" class="wrap" />
 <div class="wrap grid md:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-10 pt-10">
   @foreach ($sections as $i => $sec)
   @php($wide = in_array($i % 6, [0, 3], true))
@@ -60,6 +60,7 @@
     @endif
   </section>
   @endforeach
+  <x-ad-slot key="home_grid" />
 </div>
 @endif
 @endsection

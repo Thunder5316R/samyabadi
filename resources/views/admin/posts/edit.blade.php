@@ -78,10 +78,19 @@
     <h2 class="font-display font-bold text-[18px]">{{ t('প্রকাশ','Publish') }}</h2>
     @can('submit', $post)<form method="post" action="{{ route('admin.posts.submit', $post) }}">@csrf<button class="btn-red w-full">{{ t('পর্যালোচনায় পাঠান','Submit for review') }}</button></form>@endcan
     @can('publish', $post)
-      @if ($post->status->value !== 'published')<form method="post" action="{{ route('admin.posts.publish', $post) }}">@csrf<button class="btn-red w-full">{{ t('এখনই প্রকাশ করুন','Publish now') }}</button></form>
+      @if ($post->status->value !== 'published')<form method="post" action="{{ route('admin.posts.publish', $post) }}" enctype="multipart/form-data" data-card-form>@csrf<input type="file" name="card" hidden><button class="btn-red w-full">{{ t('এখনই প্রকাশ করুন','Publish now') }}</button><p class="text-[12.5px] text-muted mt-1">{{ t('প্রকাশের সময় ফটোকার্ড নিজে থেকেই তৈরি হবে।','The photocard is created automatically on publish.') }}</p></form>
       <form method="post" action="{{ route('admin.posts.schedule', $post) }}" class="grid grid-cols-[1fr_auto] gap-2">@csrf<label class="sr-only" for="sch">{{ t('সময়','Time') }}</label><input id="sch" name="scheduled_at" type="datetime-local" class="field !text-[15px]" required><button class="btn-line">{{ t('নির্ধারণ','Schedule') }}</button></form>@endif
       @if ($post->status->value === 'review')<form method="post" action="{{ route('admin.posts.return', $post) }}" class="grid gap-2">@csrf<label class="sr-only" for="note">{{ t('মন্তব্য','Note') }}</label><textarea id="note" name="note" class="field !min-h-[80px] py-2" required maxlength="500" placeholder="{{ t('কী ঠিক করতে হবে?','What needs fixing?') }}"></textarea><button class="btn-line">{{ t('মন্তব্যসহ ফেরত পাঠান','Return with note') }}</button></form>@endif
     @endcan
+    <div class="border-t border-line pt-3">
+      <h3 class="font-semibold text-[15px] mb-2">{{ t('ফটোকার্ড ১০৮০×১৩৫০','Photocard 1080×1350') }}</h3>
+      @if ($post->photocard_path)@php($card = \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk', 'public'))->url($post->photocard_path))
+        <img src="{{ $card }}" alt="" class="w-full max-w-[260px] rounded-md border border-line"><a href="{{ $card }}" download class="inline-flex mt-2 font-semibold text-brand min-h-[40px] items-center">{{ t('ডাউনলোড','Download') }}</a>
+        @if ($post->facebook_post_id)<span class="pill bg-[#e3f4e8] text-[#13663a] ml-2">{{ t('ফেসবুকে পোস্ট হয়েছে','Posted to Facebook') }}</span>@endif
+      @endif
+      @can('update', $post)<form method="post" action="{{ route('admin.posts.photocard', $post) }}" enctype="multipart/form-data" data-card-form>@csrf<input type="file" name="card" hidden><button class="btn-line w-full">{{ $post->photocard_path ? t('আবার তৈরি করুন','Regenerate') : t('ফটোকার্ড তৈরি করুন','Create photocard') }}</button></form>@endcan
+      <div id="card-src" hidden data-title="{{ $post->title }}" data-kicker="{{ $post->category->name }}" data-image="{{ $post->imageUrl() }}" data-logo="{{ asset('assets/img/logo.png') }}" data-date="{{ \App\Support\Bn::date($post->published_at ?? now()) }}"></div>
+    </div>
     @can('delete', $post)<form method="post" action="{{ route('admin.posts.destroy', $post) }}">@csrf @method('DELETE')<button class="w-full min-h-[44px] text-[14.5px] font-semibold text-brand-dark">{{ t('ট্র্যাশে সরান','Move to trash') }}</button></form>@endcan
   </section>
 </div>

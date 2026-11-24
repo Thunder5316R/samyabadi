@@ -18,7 +18,7 @@ class Post extends Model
 
     protected $fillable = [
         'category_id', 'subcategory_id', 'place_id', 'author_id', 'kicker', 'title', 'summary', 'body', 'byline',
-        'image_path', 'image_caption', 'image_credit', 'meta_title', 'is_breaking', 'breaking_until', 'pin_slot', 'pinned_until',
+        'image_path', 'image_caption', 'image_credit', 'meta_title', 'photocard_path', 'is_breaking', 'breaking_until', 'pin_slot', 'pinned_until',
     ];
 
     protected function casts(): array

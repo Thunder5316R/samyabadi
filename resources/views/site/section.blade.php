@@ -27,7 +27,7 @@
   </div>
   <aside class="space-y-8">
     <section><h2 class="font-display font-bold text-[20px] border-b-2 border-ink pb-2 mb-1">সর্বাধিক পঠিত</h2><ol>@foreach ($mostRead as $x)<li class="border-b border-line"><a class="story grid grid-cols-[30px_1fr] gap-3 py-3" href="{{ $x->url() }}"><span class="font-display font-extrabold text-[24px] text-brand leading-none">{{ bn($loop->iteration) }}</span><span class="hl text-[15.5px] font-semibold">{{ $x->title }}</span></a></li>@endforeach</ol></section>
-    <x-ad label="সাইডবার" size="৩০০×২৫০" class="aspect-[6/5] rounded-md" />
+    <x-ad-slot key="sidebar" />
   </aside>
 </div>
 @endsection
