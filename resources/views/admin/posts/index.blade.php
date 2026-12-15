@@ -14,7 +14,7 @@
   <div class="overflow-x-auto relative"><table class="tbl w-full min-w-[720px]">
     <thead><tr><th>{{ t('শিরোনাম','Title') }}</th><th>{{ t('বিভাগ','Section') }}</th><th>{{ t('লেখক','Author') }}</th><th>{{ t('অবস্থা','Status') }}</th><th>{{ t('হালনাগাদ','Updated') }}</th></tr></thead>
     <tbody>@forelse ($posts as $p)
-      <tr><td class="max-w-[420px]"><a href="{{ route('admin.posts.edit', $p) }}" class="font-semibold hover:text-brand">{{ $p->title }}</a>@if($p->status->value === 'returned' && $p->review_note)<span class="block text-[13px] text-brand-dark mt-1">{{ $p->review_note }}</span>@endif</td>
+      <tr><td class="max-w-[420px]"><a href="{{ route('admin.posts.edit', $p) }}" class="font-semibold hover:text-brand">{{ $p->title }}</a>@if ($p->status->value === 'draft' && str_starts_with($p->review_note ?? '', 'এআই খসড়া'))<span class="block text-[13px] text-muted mt-1">{{ $p->review_note }}</span>@endif @if($p->status->value === 'returned' && $p->review_note)<span class="block text-[13px] text-brand-dark mt-1">{{ $p->review_note }}</span>@endif</td>
         <td class="whitespace-nowrap">{{ $p->category->name }}</td><td class="whitespace-nowrap text-[14px]">{{ $p->author->name }}</td>
         <td>@include('admin.posts._status', ['s' => $p->status])</td><td class="whitespace-nowrap text-[14px] text-muted">{{ \App\Support\Bn::ago($p->updated_at) }}</td></tr>
     @empty<tr><td colspan="5" class="text-muted py-8">{{ t('কোনো খবর নেই।','No posts.') }}</td></tr>@endforelse</tbody>

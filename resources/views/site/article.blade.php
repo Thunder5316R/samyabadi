@@ -4,7 +4,7 @@
 @section('ogtype', 'article')
 @push('head')
 <link rel="canonical" href="{{ $post->url() }}">
-@if ($post->imageUrl())<meta property="og:image" content="{{ $post->imageUrl() }}">@endif
+@if ($post->imageUrl())<meta property="og:image" content="{{ url($post->imageUrl()) }}">@endif
 <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'NewsArticle', 'headline' => $post->title, 'datePublished' => $post->published_at->toIso8601String(), 'dateModified' => $post->updated_at->toIso8601String(), 'author' => ['@type' => 'Organization', 'name' => $post->byline ?: 'সাম্যবাদী'], 'publisher' => ['@type' => 'Organization', 'name' => 'সাম্যবাদী']], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 @endpush
 @section('main')

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>@yield('title') · সাম্যবাদী নিউজরুম</title><link rel="stylesheet" href="{{ asset('assets/app.css') }}?v={{ filemtime(public_path('assets/app.css')) }}"></head>
+<title>@yield('title') · সাম্যবাদী নিউজরুম</title>
+<x-favicons /><link rel="stylesheet" href="{{ asset('assets/app.css') }}?v={{ filemtime(public_path('assets/app.css')) }}"></head>
 <body class="min-h-screen bg-bar text-ink flex flex-col">
 <main class="flex-1 flex items-start sm:items-center justify-center px-4 py-10">
   <div class="w-full max-w-[420px]">

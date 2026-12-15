@@ -29,6 +29,7 @@ class AdminController extends Controller
             'scheduled' => Post::where('status', PostStatus::Scheduled)->count(),
             'reviewQueue' => Post::with(['author', 'category'])->where('status', PostStatus::Review)->oldest('updated_at')->limit(5)->get(),
             'mostRead' => Post::live()->where('published_at', '>=', now()->subDay())->orderByDesc('views')->limit(5)->get(),
+            'aiDrafts' => $request->user()->canEdit() ? Post::with('category')->where('status', PostStatus::Draft)->where('review_note', 'like', 'এআই খসড়া%')->latest('id')->limit(12)->get() : collect(),
             'failed24h' => SecurityLog::whereIn('event', ['auth.failed', 'auth.2fa_failed'])->where('created_at', '>=', now()->subDay())->count(),
         ]);
     }

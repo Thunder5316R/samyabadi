@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\AiNewsController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Admin\IntegrationsController;
@@ -67,6 +68,37 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('api/webhooks', [IntegrationsController::class, 'storeWebhook'])->name('api.webhooks');
             Route::post('api/webhooks/{webhook}/test', [IntegrationsController::class, 'testWebhook'])->name('api.webhooks.test');
             Route::delete('api/webhooks/{webhook}', [IntegrationsController::class, 'deleteWebhook'])->name('api.webhooks.delete');
+
+            // AI News module
+            Route::prefix('ai-news')->name('ai-news.')->controller(AiNewsController::class)->group(function () {
+                Route::get('/', 'dashboard')->name('dashboard');
+                Route::put('settings', 'updateSettings')->name('settings');
+                Route::get('sources', 'sources')->name('sources');
+                Route::post('sources', 'storeSource')->name('sources.store');
+                Route::put('sources/{source}', 'updateSource')->name('sources.update');
+                Route::post('sources/{source}/terms', 'confirmTerms')->name('sources.terms');
+                Route::delete('sources/{source}/terms', 'revokeTerms')->name('sources.terms.revoke');
+                Route::delete('sources/{source}', 'destroySource')->name('sources.destroy');
+                Route::get('testing', 'testing')->name('testing');
+                Route::post('testing/url', 'testUrl')->middleware('throttle:20,1')->name('testing.url');
+                Route::post('testing/{source}', 'runTest')->middleware('throttle:10,1')->name('testing.run');
+                Route::post('testing/{source}/feed', 'useFeed')->name('testing.feed');
+                Route::get('discovered', 'discovered')->name('discovered');
+                Route::post('discovered/run/{source}', 'discoverNow')->middleware('throttle:10,1')->name('discover');
+                Route::get('discovered/{item}', 'item')->name('item');
+                Route::post('discovered/{item}/extract', 'extractItem')->middleware('throttle:30,1')->name('item.extract');
+                Route::put('discovered/{item}/status', 'setItemStatus')->name('item.status');
+                Route::post('autopilot', 'runAutopilot')->middleware('throttle:6,1')->name('autopilot');
+                Route::post('ai-check', 'aiCheck')->middleware('throttle:10,1')->name('ai-check');
+                Route::post('generate', 'generate')->middleware('throttle:10,1')->name('generate');
+                Route::get('generated', 'reports')->name('generated');
+                Route::get('archive', 'archive')->name('archive');
+                Route::get('reports/{report}', 'report')->name('report');
+                Route::put('reports/{report}', 'updateReport')->name('report.update');
+                Route::post('reports/{report}/approve', 'approveReport')->name('report.approve');
+                Route::post('reports/{report}/revise', 'reviseReport')->middleware('throttle:10,1')->name('report.revise');
+                Route::post('reports/{report}/reject', 'rejectReport')->name('report.reject');
+            });
         });
     });
 });

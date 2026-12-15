@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', 'সাম্যবাদী | গাহি সাম্যের গান')</title>
+<x-favicons />
 <meta name="description" content="@yield('description', 'সাম্যবাদী: দেশ ও বিশ্বের সর্বশেষ খবর, বিশ্লেষণ ও মতামত।')">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:site_name" content="সাম্যবাদী">

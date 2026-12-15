@@ -3,13 +3,14 @@
 @php($nav = [
   [t('মূল','Main'), [['admin.dashboard', t('ড্যাশবোর্ড','Dashboard'), 0]]],
   [t('কনটেন্ট','Content'), array_values(array_filter([['admin.posts.index', t('সব খবর','All posts'), 0], ['admin.posts.create', t('নতুন খবর','New post'), 0], $u->canEdit() ? ['admin.review', t('পর্যালোচনা','Review'), $reviewCount] : null, $u->canEdit() ? ['admin.epaper', t('ই-পেপার','E-paper'), 0] : null]))],
-  $u->isAdmin() ? [t('পরিচালনা','Manage'), [['admin.categories', t('বিভাগ ও উপবিভাগ','Sections'), 0], ['admin.users', t('প্রতিবেদক ও ব্যবহারকারী','Reporters & users'), 0], ['admin.ads', t('বিজ্ঞাপন','Ads'), 0], ['admin.settings', t('সেটিংস','Settings'), 0], ['admin.api', t('API ও ওয়েবহুক','API & webhooks'), 0], ['admin.log', t('নিরাপত্তা লগ','Security log'), 0]]] : null,
+  $u->isAdmin() ? [t('পরিচালনা','Manage'), [['admin.categories', t('বিভাগ ও উপবিভাগ','Sections'), 0], ['admin.users', t('প্রতিবেদক ও ব্যবহারকারী','Reporters & users'), 0], ['admin.ads', t('বিজ্ঞাপন','Ads'), 0], ['admin.ai-news.dashboard', t('এআই নিউজ','AI News'), 0], ['admin.settings', t('সেটিংস','Settings'), 0], ['admin.api', t('API ও ওয়েবহুক','API & webhooks'), 0], ['admin.log', t('নিরাপত্তা লগ','Security log'), 0]]] : null,
   [t('অ্যাকাউন্ট','Account'), [['admin.security', t('আমার নিরাপত্তা','My security'), 0]]],
 ])
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>@yield('title') · {{ t('সাম্যবাদী নিউজরুম','Samyabadi newsroom') }}</title>
+<x-favicons />
 <link rel="stylesheet" href="{{ asset('assets/app.css') }}?v={{ filemtime(public_path('assets/app.css')) }}"></head>
 <body class="bg-soft text-[16px]">
 <div id="sb-scrim" class="hidden fixed inset-0 bg-black/40 z-30 lg:hidden"></div>
@@ -18,7 +19,7 @@
   <nav class="flex-1 overflow-y-auto py-3 text-[15px]">
     @foreach (array_filter($nav) as [$group, $items])
       <p class="px-5 pt-4 pb-1.5 text-[12px] font-semibold text-[#7c7c7c]">{{ $group }}</p>
-      <ul>@foreach ($items as [$route, $label, $badge])@php($on = request()->routeIs($route))
+      <ul>@foreach ($items as [$route, $label, $badge])@php($on = request()->routeIs($route) || ($route === 'admin.ai-news.dashboard' && request()->routeIs('admin.ai-news.*')))
         <li><a href="{{ route($route) }}" class="flex items-center justify-between gap-2 mx-2 px-3 py-2.5 rounded-md {{ $on ? 'bg-[#1f1f1f] text-white font-semibold shadow-[inset_3px_0_0_#cf030b]' : 'hover:bg-[#171717] hover:text-white' }}" @if($on) aria-current="page" @endif>{{ $label }}@if($badge)<span class="pill bg-brand text-white">{{ bn($badge) }}</span>@endif</a></li>
       @endforeach</ul>
     @endforeach
@@ -38,6 +39,7 @@
   </div></header>
   <main class="flex-1 p-4 sm:p-6 lg:p-8">
     @if (session('ok'))<div class="card p-3.5 mb-5 border-l-4 !border-l-[#13663a] text-[15px]" role="status">{{ session('ok') }}</div>@endif
+    @if (session('error'))<div class="card p-3.5 mb-5 border-l-4 !border-l-brand text-[15px]" role="alert">{{ session('error') }}</div>@endif
     @if ($errors->any())<div class="card p-3.5 mb-5 border-l-4 !border-l-brand text-[15px]" role="alert"><ul>@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
     @yield('main')
   </main>

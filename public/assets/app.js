@@ -455,3 +455,11 @@
     paintPhotos(document); dateLine(); drawer(); search(); tabs(); carousels(); small(); demos(); article(); location_(); epaper(); activeNav(); subfilter(); i18n(); adminUi(); photocards(); adsense();
   });
 })();
+
+/* Slow admin actions (source tests, discovery): show progress and block double submits */
+document.querySelectorAll('form[data-busy]').forEach(function (f) {
+  f.addEventListener('submit', function () {
+    var b = f.querySelector('button');
+    if (b) { b.disabled = true; b.dataset.label = b.textContent; b.textContent = document.documentElement.lang === 'en' ? 'Working…' : 'চলছে…'; }
+  });
+});
